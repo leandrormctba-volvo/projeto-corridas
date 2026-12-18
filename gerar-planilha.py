@@ -9,7 +9,7 @@ txt = (AQUI / "dados.js").read_text(encoding="utf-8").split("const DADOS =", 1)[
 D = json.loads(txt.strip().rstrip(";"))
 P, COL = D["portes"], "CDE"
 
-ESCURO, AMARELO, CLARO = (PatternFill("solid", fgColor=c) for c in ("24272C", "FFC61A", "F3F4F6"))
+ESCURO, AMARELO, CLARO = (PatternFill("solid", fgColor=c) for c in ("0F6788", "FFD21F", "EEF3F5"))
 ENTRADA = Font(name="Arial", size=10, color="0000FF")
 NORMAL, NEGRITO = Font(name="Arial", size=10), Font(name="Arial", size=10, bold=True)
 TOPO = Font(name="Arial", size=10, bold=True, color="FFFFFF")
@@ -90,7 +90,7 @@ def orcamento(nome, circ):
         cab, r = r, r + 1
         for it in g["itens"]:
             n = LIN[it["nome"]]
-            escreve(ws, f"A{r}", it["nome"])
+            escreve(ws, f"A{r}", it["nome"] + (" *" if it.get("ast") else ""))
             for k in COL:
                 f = f"=Valores!{k}{n}" + (f"*Valores!{k}$12" if it["tipo"] == "pessoa" else "")
                 escreve(ws, f"{k}{r}", f + (f"*(1-Valores!$F{n})" if circ else ""), fmt=RS)
@@ -117,6 +117,11 @@ def orcamento(nome, circ):
         escreve(ws, f"A{r + i}", rot, fonte, fundo=fundo)
         for k in COL:
             escreve(ws, f"{k}{r + i}", f(k), fonte, RS, fundo)
+    ws[f"A{r + 6}"] = D["notaEstrutura"]
+    ws[f"A{r + 6}"].font = NORMAL
+    ws.merge_cells(f"A{r + 6}:E{r + 6}")
+    ws[f"A{r + 6}"].alignment = Alignment(wrap_text=True, vertical="top")
+    ws.row_dimensions[r + 6].height = 30
     ws.freeze_panes = "A5"
     return r + 3
 

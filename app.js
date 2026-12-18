@@ -16,6 +16,7 @@ function conta(i,m){
 
 /* ---------- Conteúdo ---------- */
 const linha=(nome,f,cls='',t='td')=>`<tr class="${cls}"><${t}>${nome}</${t}>${P.map((_,i)=>`<${t} class="n">${f(i)}</${t}>`).join('')}</tr>`;
+const porPessoa=(it,m)=>{const a=rs(valor(it,0,m)/P[0],2), b=rs(valor(it,2,m)/P[2],2);return a===b?a:`${a} a ${b}`};
 function orcamento(){
   const m=est.modo, c=P.map((_,i)=>conta(i,m)), max=Math.max(...P.map((_,i)=>conta(i,'ind').total));
   $('#raias').innerHTML=P.map((p,i)=>`<div class="raia"><b>${p}<small>participantes</small></b><div class="rastro"><i style="width:${c[i].total/max*68}%"></i><strong>${rs(c[i].total)}<small>${rs(c[i].total/p)} por pessoa</small></strong></div></div>`).join('');
@@ -24,7 +25,7 @@ function orcamento(){
     t.dataset.grupos.split(',').forEach(k=>{
       const g=D.grupos[k];
       h+=linha(g.nome,i=>rsT(c[i].grupos[k]),'grupo');
-      g.itens.forEach(it=>h+=linha(it.nome+(it.tipo==='pessoa'?` <small>${rs(valor(it,0,m)/P[0],2)} a ${rs(valor(it,2,m)/P[2],2)} por pessoa</small>`:''),i=>rsT(valor(it,i,m))));
+      g.itens.forEach(it=>h+=linha(it.nome+(it.ast?' *':'')+(it.tipo==='pessoa'?` <small>${porPessoa(it,m)} por pessoa</small>`:''),i=>rsT(valor(it,i,m))));
     });
     if('total' in t.dataset){
       h+=linha('Fechamento',()=>'','grupo');
@@ -46,23 +47,20 @@ function simulador(){
   [ins,pat,Math.max(emp,0)].forEach((v,k)=>{$('#b'+(k+1)).style.width=v/base*100+'%';$('#k'+(k+1)).textContent=rs(v)});
   $('#equi').textContent=pag?`Para a prova se pagar sozinha, a inscrição precisaria custar ${rs(Math.ceil(Math.max(t-pat,0)/(n*pag)))}.`:'Sem pagantes, todo o custo fica com a empresa e os patrocinadores.';
 }
-function faixas(){
-  const nomes={0:'Gratuita',49:'Simbólica',89:'Intermediária',129:'De mercado'};
-  $('#cen').innerHTML=`<thead>${linha('Inscrição',i=>P[i]+'<span class="rs"> pessoas</span>','','th')}</thead><tbody>`+D.inscricoes.map(v=>linha(`<b>${nomes[v]||'Inscrição'}</b>${v?', '+rs(v):''}`,i=>rsT(conta(i,est.modo).total-P[i]*D.pagantes*v))).join('')+'</tbody>';
-  $('#notaCen').textContent=`Valores em reais para ${est.modo==='circ'?'etapa do circuito':'corrida da empresa'}, com ${pc(D.pagantes)} dos participantes pagando e sem patrocínio.`;
-}
 function circuito(){
   const N=D.circuito.etapas, a=P.map((_,i)=>conta(i,'ind').total), b=P.map((_,i)=>conta(i,'circ').total), e=a.map((x,i)=>(x-b[i])/x);
   const lo=pc(Math.min(...e)), hi=pc(Math.max(...e));
   $('#tEco').textContent=`Dividindo custos, cada empresa economiza ${lo===hi?lo:`de ${lo} a ${hi}`}`;
-  $('#circ').innerHTML=`<thead>${linha('Participantes por etapa',i=>P[i],'','th')}</thead><tbody>`+linha('Empresa sozinha',i=>rsT(a[i]))+linha('Empresa no circuito',i=>rsT(b[i]),'forte')+linha('Economia por empresa',i=>rsT(a[i]-b[i]))+linha(`Circuito completo, ${N} etapas`,i=>rsT(b[i]*N))+'</tbody>';
-  $('#notaCirc').textContent=`Valores em reais, antes das inscrições. Já incluem ${rs(D.circuito.custoComum)} de custos comuns no ano (ranking, identidade e premiação final), divididos entre as ${N} empresas.`;
+  $('#circ').innerHTML=`<thead>${linha('Participantes',i=>P[i],'','th')}</thead><tbody>`+linha('Empresa sozinha',i=>rsT(a[i]))+linha('No circuito',i=>rsT(b[i]),'forte')+linha('Economia',i=>rsT(a[i]-b[i]))+linha(`As ${N} etapas`,i=>rsT(b[i]*N))+'</tbody>';
+  const C=D.circuito, itens=D.grupos.flatMap(g=>g.itens).filter(x=>x.circ).sort((x,y)=>y.circ-x.circ), top=itens.slice(0,3), resto=itens.slice(3);
+  $('#comum').textContent=`Ranking, identidade do circuito e premiação final: ${rs(C.custoComum)} no ano, ${rs(C.custoComum/N)} por empresa.`;
+  $('#menos').innerHTML=top.map(x=>`<li>${x.nome}<b>${pc(x.circ)}</b></li>`).join('')+`<li>Camisetas, medalhas, chip e estrutura<b>${pc(Math.min(...resto.map(x=>x.circ)))} a ${pc(resto[0].circ)}</b></li>`;
   $('#pinos').innerHTML=[[250,350],[800,290],[650,128],[110,180]].map(([x,y],k)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-66}"/><circle cx="${x}" cy="${y-82}" r="27"/><text x="${x}" y="${y-82}" dy=".35em">${k+1}</text>`).join('');
 }
 function tudo(){
   $$('#peitos button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===est.i));
   $$('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===est.modo));
-  orcamento();simulador();faixas();
+  orcamento();simulador();
 }
 $('#peitos').innerHTML=P.map((p,i)=>`<button type="button" data-i="${i}"><b>${p}</b>pessoas</button>`).join('');
 $$('[data-modos]').forEach(m=>m.innerHTML='<button type="button" data-modo="ind">Corrida da empresa</button><button type="button" data-modo="circ">Etapa do circuito</button>');
@@ -87,18 +85,10 @@ function folha(retrato){
   s.textContent=`@page{size:${w}px ${h}px;margin:0}`;
   telas.forEach(t=>t.inert=false);
   carrega(true);
-  fotosPdf(retrato?'retrato':'paisagem');
-}
-// No PDF, a capa, os formatos e o encerramento usam as fotos prontas de img/pdf
-function fotosPdf(pasta){
-  $$('.capa .foto,.dupla .foto').forEach(m=>{
-    m.dataset.nome=m.dataset.nome||m.getAttribute('src').match(/(\w+)\.jpg$/)[1];
-    m.src=pasta?`img/pdf/${pasta}-${m.dataset.nome}.jpg`:`img/${m.dataset.nome}.jpg`;
-  });
 }
 function encaixa(){
   if(pdf)return folha(pdf==='retrato');
-  if(raiz.classList.contains('folha')){raiz.classList.remove('folha');fotosPdf('')}
+  if(raiz.classList.contains('folha'))raiz.classList.remove('folha')
   const w=innerWidth, retrato=w/innerHeight<.85;
   raiz.classList.toggle('retrato',retrato);
   const h=innerHeight-(retrato?56:60), W=retrato?430:1600, H=retrato?Math.min(Math.max(670,W*h/w),860):840;
@@ -166,4 +156,5 @@ addEventListener('afterprint',encaixa);
 addEventListener('hashchange',()=>vai((parseInt(location.hash.slice(1))||1)-1));
 
 est.tela=(parseInt(location.hash.slice(1))||1)-1;
+$('#notaEst').textContent=D.notaEstrutura;
 circuito();tudo();encaixa();

@@ -10,7 +10,6 @@ Para passar as telas: setas do teclado, roda do mouse, botões da barra ou arras
 - `dados.js`: todos os valores do orçamento (altere aqui)
 - `img/`: fotos do Unsplash, de uso livre
 - `Projeto-Corridas.pdf` e `Projeto-Corridas-celular.pdf`: criados por `gerar-pdf.ps1`
-- `gerar-fotos-pdf.py`: só se trocar as fotos da capa, dos formatos ou do encerramento
 - `Orcamento-Projeto-Corridas.xlsx`: criada por `gerar-planilha.py`
 
 Depois de mudar o `dados.js`, rode `gerar-planilha.py` e `gerar-pdf.ps1`.
