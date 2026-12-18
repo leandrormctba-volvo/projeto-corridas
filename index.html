@@ -3,308 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#062433">
 <title>Projeto Corridas</title>
-<meta name="description" content="Proposta de corrida de rua para empresas: prova própria ou circuito, com orçamento para 500, 700 e 1000 participantes.">
+<meta name="description" content="Qualidade de vida para a sua empresa: corrida própria ou circuito entre empresas, com orçamento para 500, 700 e 1000 participantes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">
-<style>
-:root{--asfalto:#24272c;--tinta:#1b1d21;--cinza:#5b616b;--linha:#d9dce1;--fundo:#fff;--claro:#f3f4f6;--faixa:#ffc61a;--faixa-clara:#fff3cc;--azul:#1557c0}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--fundo);color:var(--tinta);font:400 18px/1.55 Archivo,"Segoe UI",system-ui,sans-serif}
-.w{max-width:1120px;margin:0 auto;padding:0 24px}
-h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
-h1,h2{font-stretch:118%;font-weight:800;letter-spacing:-.02em}
-h1{font-size:clamp(40px,7vw,84px)}
-h2{font-size:clamp(30px,4.2vw,48px);margin-bottom:16px}
-h3{font-size:22px;font-weight:750;margin-bottom:8px}
-p{margin:0 0 14px;max-width:66ch}
-section{padding:88px 0}
-.intro{font-size:20px;color:var(--cinza);margin-bottom:36px}
-a{color:var(--azul)}
-:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
-nav{position:sticky;top:0;z-index:5;background:var(--asfalto);color:#fff}
-nav .w{display:flex;gap:24px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
-nav b{margin-right:auto;font-stretch:118%}
-nav a{color:#fff;text-decoration:none;font-size:15px;padding:8px 0}
-nav a:hover{color:var(--faixa)}
-.hero{background:var(--asfalto);color:#fff;padding:96px 0 0}
-.hero p{font-size:22px;color:#d8dbe0;margin:24px 0 0;max-width:50ch}
-.pista{height:12px;margin-top:88px;background:repeating-linear-gradient(90deg,var(--faixa) 0 72px,transparent 72px 120px)}
-.pista-base{height:44px}
-.fatos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:0;padding:0;list-style:none}
-.fatos strong{display:block;font-size:56px;line-height:1;font-weight:800;font-stretch:118%;margin-bottom:12px;letter-spacing:-.02em}
-.fatos small,.nota{font-size:15px;color:var(--cinza)}
-.ganhos{margin-top:56px;border-top:1px solid var(--linha);padding-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
-.ganhos p{margin:0}
-.cinza{background:var(--claro)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:#fff}
-th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--linha);vertical-align:top}
-th{font-weight:700}
-td.n,th.n{text-align:right;white-space:nowrap}
-.rolagem{overflow-x:auto}
-.formatos th:first-child{width:22%}
-.formatos thead th{font-size:22px;border-bottom:4px solid var(--faixa)}
-.controles{display:flex;flex-wrap:wrap;gap:28px 40px;align-items:flex-end;margin-bottom:28px}
-fieldset{border:0;padding:0;margin:0}
-legend{padding:0;margin-bottom:8px;font-size:15px;color:var(--cinza)}
-.peitos{display:flex;gap:12px}
-/* Número de peito: os botões de porte */
-.peito{position:relative;width:128px;padding:20px 8px 12px;background:#fff;border:2px solid var(--tinta);border-radius:6px;font:inherit;color:inherit;cursor:pointer;text-align:center;line-height:1}
-.peito::before,.peito::after{content:"";position:absolute;top:7px;width:7px;height:7px;border-radius:50%;background:var(--tinta)}
-.peito::before{left:8px}.peito::after{right:8px}
-.peito b{display:block;font-size:36px;font-weight:850;font-stretch:112%}
-.peito span{font-size:13px}
-.peito[aria-pressed=true]{background:var(--faixa)}
-.modo{display:flex;border:2px solid var(--tinta);border-radius:6px;overflow:hidden}
-.modo button{border:0;background:#fff;color:inherit;font:inherit;font-weight:650;padding:12px 18px;cursor:pointer}
-.modo button[aria-pressed=true]{background:var(--tinta);color:#fff}
-.modo button:focus-visible{outline-offset:-5px}
-#orc .grupo td,#orc .grupo th{background:var(--claro);font-weight:700}
-#orc .sel{background:var(--faixa-clara)}
-#orc .grupo .sel{background:#ffe68a}
-#orc .total td,#orc .total th{font-size:21px;font-weight:800;border-top:3px solid var(--tinta)}
-#orc small{color:var(--cinza);display:block;font-size:14px}
-.sim{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start;margin-bottom:64px}
-label{display:block;font-weight:650;margin-bottom:22px}
-label span{float:right;font-variant-numeric:tabular-nums}
-input[type=range]{width:100%;accent-color:var(--azul);height:28px;display:block;margin-top:4px}
-.resultado p{margin-bottom:4px}
-.resultado .grande{font-size:clamp(38px,5vw,60px);font-weight:850;font-stretch:112%;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.barra{display:flex;height:34px;margin:22px 0 14px;background:var(--linha);border-radius:4px;overflow:hidden;gap:2px}
-.barra i{display:block;transition:width .2s}
-.chave{list-style:none;padding:0;margin:0}
-.chave li{display:flex;gap:10px;align-items:center;padding:5px 0}
-.chave li span{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:650}
-.chave i{width:14px;height:14px;border-radius:3px;flex:none}
-.c1{background:var(--azul)}.c2{background:#7d8694}.c3{background:var(--faixa)}
-.etapas{list-style:none;margin:0 0 40px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border-top:12px solid var(--asfalto)}
-.etapas li{padding:18px 20px 0 0}
-.etapas b{display:block;font-size:20px}
-.passos{margin:0;padding:0;list-style:none}
-.passos li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--linha)}
-.passos b{font-size:19px}
-.fim{background:var(--faixa)}
-.fim ol{margin:0;padding-left:26px;font-size:21px}
-.fim li{padding:6px 0}
-footer{padding:48px 0 64px;font-size:15px;color:var(--cinza)}
-footer li{margin-bottom:6px}
-.botao{display:inline-block;background:var(--tinta);color:#fff;padding:13px 20px;border-radius:6px;text-decoration:none;font-weight:650;margin-top:22px}
-@media (max-width:800px){
- body{font-size:17px}section{padding:60px 0}
- .fatos,.ganhos,.sim{grid-template-columns:1fr;gap:32px}
- .etapas{grid-template-columns:1fr 1fr;row-gap:12px}
- .passos li{grid-template-columns:1fr;gap:4px}
- nav b{display:none}
- .peito{width:98px}.peito b{font-size:29px}
- .modo button{padding:12px}
- th,td{padding:10px 8px}
-}
-@media (max-width:620px){#orc .porte:not(.sel){display:none}.formatos{min-width:560px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-@media print{
- @page{size:A4 landscape;margin:12mm}
- *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
- body{font-size:12px}nav,.botao{display:none}section{padding:20px 0;break-before:page}
- .hero{break-before:auto;padding-top:60px}
- h1{font-size:54px}h2{font-size:30px}.intro{font-size:14px;margin-bottom:16px}
- #orc th,#orc td{padding:3px 8px}tr,li{break-inside:avoid}
- .fim{break-before:auto}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<nav aria-label="Seções"><div class="w">
- <b>Projeto Corridas</b>
- <a href="#porque">Por que correr</a><a href="#formatos">Formatos</a><a href="#orcamento">Orçamento</a><a href="#inscricoes">Inscrições</a><a href="#circuito">Circuito</a><a href="#prazos">Prazos</a>
-</div></nav>
+<main class="trilho" id="trilho">
 
-<header class="hero"><div class="w">
- <h1>Sua empresa na rua, correndo junto</h1>
- <p>Uma corrida de 5 km, com caminhada de 3 km, para colaboradores e famílias. Pode ser uma prova só da sua empresa ou uma etapa de um circuito entre empresas.</p>
-</div><div class="pista"></div><div class="pista-base"></div></header>
-
-<main>
-<section id="porque"><div class="w">
- <h2>Uma data no calendário faz as pessoas treinarem</h2>
- <p class="intro">A prova dura uma manhã. O ganho de saúde vem das semanas de preparação, e a caminhada permite que quem está parado também participe.</p>
- <ul class="fatos">
-  <li><strong>31%</strong>dos adultos no mundo não fazem a atividade física recomendada.<br><small>OMS, dados de 2022</small></li>
-  <li><strong>150 min</strong>por semana de atividade moderada é a recomendação para adultos. Se for intensa, como a corrida, 75 minutos já contam.<br><small>OMS</small></li>
-  <li><strong>27%</strong>menos risco de morte por qualquer causa entre quem corre, em comparação com quem não corre.<br><small>Pedisic e outros, British Journal of Sports Medicine, 2019. O estudo mostra associação, não causa.</small></li>
- </ul>
- <div class="ganhos">
-  <p><b>Para as pessoas:</b> mais disposição, convivência fora da rotina e um objetivo possível para iniciantes.</p>
-  <p><b>Para a empresa:</b> integração entre áreas, aproximação com as famílias e presença positiva na comunidade.</p>
-  <p><b>No trabalho:</b> em um estudo com metalúrgicos brasileiros, quem era mais ativo no lazer tinha menos faltas.</p>
-  <p><b>Como acompanhar:</b> número de inscritos, quantos são iniciantes, grupos de treino formados e pesquisa de satisfação.</p>
+<section class="tela escura capa" aria-label="Capa">
+ <img class="foto" data-src="img/capa.jpg" alt="Corredor em uma pista de atletismo azul" style="--pr:78% 50%"><div class="veu"></div>
+ <svg class="rastros" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 150 L1640 985"/><path d="M-40 330 L1120 905"/><path d="M380 -20 L1640 600"/></svg>
+ <div class="palco">
+  <h1>Sua empresa na rua, correndo junto</h1>
+  <p class="abre">Qualidade de vida para a sua empresa, com uma corrida de 5 km e uma caminhada de 3 km para colaboradores e famílias.</p>
+  <p class="acoes"><button type="button" class="botao" data-ir="1">Começar</button><a class="botao vazado" data-pdf download>Baixar PDF</a></p>
  </div>
-</div></section>
+</section>
 
-<section id="formatos" class="cinza"><div class="w">
- <h2>Dois formatos para escolher</h2>
- <p class="intro">A qualidade da prova é a mesma. Muda quem participa, quem divide a organização e o quanto a marca fica em evidência.</p>
- <div class="rolagem"><table class="formatos">
-  <thead><tr><th><span hidden>Critério</span></th><th>Corrida da empresa</th><th>Circuito entre empresas</th></tr></thead>
-  <tbody>
-  <tr><th>Como é</th><td>Uma prova exclusiva, com a identidade da empresa.</td><td>Várias etapas no ano. Cada empresa é a anfitriã de uma.</td></tr>
-  <tr><th>Quem corre</th><td>Colaboradores, familiares e convidados.</td><td>Colaboradores e familiares de todas as empresas do circuito.</td></tr>
-  <tr><th>Investimento</th><td>A empresa paga a prova inteira.</td><td>Cada empresa paga a sua etapa, com compras e materiais compartilhados.</td></tr>
-  <tr><th>Marca</th><td>Destaque total em um único dia.</td><td>Destaque na própria etapa e presença nas demais.</td></tr>
-  <tr><th>Motivação</th><td>Uma grande data no ano.</td><td>Treino o ano todo, com ranking individual e por empresa.</td></tr>
-  <tr><th>Indicado para</th><td>Aniversário da empresa, SIPAT ou festa da família.</td><td>Empresas vizinhas, parceiras ou do mesmo polo industrial.</td></tr>
-  </tbody></table></div>
-</div></section>
-
-<section id="orcamento"><div class="w">
- <h2>Quanto custa, item por item</h2>
- <p class="intro">Valores estimados para planejamento, em reais. O orçamento final depende da cidade, do percurso e das cotações com fornecedores.</p>
- <div class="controles">
-  <fieldset><legend>Participantes</legend><div class="peitos" data-portes></div></fieldset>
-  <fieldset><legend>Formato</legend><div class="modo"><button data-modo="ind">Corrida da empresa</button><button data-modo="circ">Etapa do circuito</button></div></fieldset>
+<section class="tela escura meia" aria-label="Qualidade de vida">
+ <img class="foto" data-src="img/juntos.jpg" alt="Três pessoas correndo juntas e sorrindo" style="--pp:14% 50%;--pr:60% 20%">
+ <div class="palco">
+  <h2>Qualidade de vida começa com uma data marcada</h2>
+  <p>Com a prova no calendário, as pessoas treinam. E a caminhada inclui quem está começando.</p>
+  <ul class="fatos">
+   <li><strong>31%</strong><span>dos adultos no mundo não fazem a atividade física recomendada <small>OMS, 2022</small></span></li>
+   <li><strong>75 min</strong><span>de atividade intensa por semana, como a corrida, ou 150 de moderada, já atendem à recomendação <small>OMS</small></span></li>
+   <li><strong>27%</strong><span>menos risco de morte entre quem corre, comparado a quem não corre <small>Pedisic e outros, 2019. Associação, não causa.</small></span></li>
+  </ul>
  </div>
- <table id="orc"></table>
- <a class="botao" href="Orcamento-Projeto-Corridas.xlsx" download>Baixar planilha do orçamento</a>
-</div></section>
+</section>
 
-<section id="inscricoes" class="cinza"><div class="w">
- <h2>Inscrição: gratuita, simbólica ou de mercado</h2>
- <p class="intro">O que entra de inscrição reduz o investimento da empresa. Cobrar um valor, mesmo pequeno, também tende a diminuir as faltas no dia da prova.</p>
- <div class="sim">
-  <div>
-   <fieldset style="margin-bottom:28px"><legend>Participantes</legend><div class="peitos" data-portes></div></fieldset>
-   <label>Valor da inscrição <span id="o1"></span><input type="range" id="r1" min="0" max="200" step="1" value="49"></label>
-   <label>Participantes que pagam <span id="o2"></span><input type="range" id="r2" min="0" max="100" step="5"></label>
-   <label>Patrocínios e parceiros <span id="o3"></span><input type="range" id="r3" min="0" max="100000" step="1000" value="0"></label>
+<section class="tela escura meia inversa" aria-label="O que a empresa ganha">
+ <img class="foto" data-src="img/empresa.jpg" alt="Grupo correndo ao lado de um prédio moderno de vidro" style="--pp:70% 50%;--pr:60% 80%">
+ <div class="palco">
+  <h2>O que a sua empresa ganha</h2>
+  <dl class="ganhos">
+   <div><dt>Integração</dt><dd>Áreas e cargos diferentes treinam e correm lado a lado.</dd></div>
+   <div><dt>Famílias por perto</dt><dd>A prova é uma manhã de lazer aberta a quem mora com o colaborador.</dd></div>
+   <div><dt>Mais movimento, menos faltas</dt><dd>Em um estudo com metalúrgicos brasileiros, os mais ativos no lazer faltavam menos.</dd></div>
+   <div><dt>Marca na comunidade</dt><dd>A empresa aparece promovendo saúde na sua cidade.</dd></div>
+  </dl>
+ </div>
+</section>
+
+<section class="tela escura dupla" aria-label="Dois formatos">
+ <div class="lado"><img class="foto" data-src="img/treino.jpg" alt="Grupo de colegas treinando" style="--pr:40% 40%"></div>
+ <div class="lado"><img class="foto" data-src="img/cidade.jpg" alt="Centenas de corredores em uma avenida" style="--pr:50% 60%"></div>
+ <div class="palco">
+  <article><h2>Corrida da empresa</h2><p>Prova exclusiva, com a sua identidade.</p>
+   <ul><li>Para colaboradores, famílias e convidados</li><li>A empresa investe na prova inteira</li><li>Ideal para aniversário da empresa, SIPAT ou festa da família</li></ul></article>
+  <article><h2>Circuito entre empresas</h2><p>Várias etapas no ano. Cada empresa recebe uma.</p>
+   <ul><li>Para colaboradores e famílias de todas as empresas</li><li>Cada empresa investe na sua etapa e divide os custos comuns</li><li>Ideal para empresas vizinhas, parceiras ou do mesmo polo</li></ul></article>
+ </div>
+</section>
+
+<section class="tela pista" aria-label="Investimento total">
+ <div class="palco">
+  <header><h2>Quanto custa a prova</h2><div class="modo" data-modos></div></header>
+  <div class="raias" id="raias"></div>
+  <p class="nota">Estimativas para planejamento, antes das inscrições. Já incluem 5% de reserva para imprevistos e 10% de gestão do projeto.</p>
+ </div>
+</section>
+
+<section class="tela clara detalhe" aria-label="Orçamento: kit e arena">
+ <img class="foto" data-src="img/largada.jpg" alt="Pés de corredores no asfalto">
+ <div class="palco"><header><h2>Kit do corredor e arena</h2><div class="modo" data-modos></div></header><table data-grupos="0,1"></table></div>
+</section>
+<section class="tela clara detalhe" aria-label="Orçamento: segurança e licenças">
+ <img class="foto" data-src="img/ponte.jpg" alt="Corredores em uma ponte" style="--pp:42% 50%">
+ <div class="palco"><header><h2>Segurança e licenças</h2><div class="modo" data-modos></div></header><table data-grupos="2,3"></table>
+ <p class="nota">As exigências de ambulância, seguro e autorização mudam de cidade para cidade. Confirme com a prefeitura, o órgão de trânsito e a federação de atletismo.</p></div>
+</section>
+<section class="tela clara detalhe" aria-label="Orçamento: equipe e total">
+ <img class="foto" data-src="img/raias.jpg" alt="Números das raias em uma pista de atletismo">
+ <div class="palco"><header><h2>Equipe e total da prova</h2><div class="modo" data-modos></div></header><table data-grupos="4" data-total></table>
+ <p class="acoes"><a class="botao" href="Orcamento-Projeto-Corridas.xlsx" download>Baixar planilha</a></p></div>
+</section>
+
+<section class="tela clara simulador" aria-label="Simulador de inscrição">
+ <div class="palco">
+  <h2>Simule o valor da inscrição</h2>
+  <div class="sim">
+   <div class="ajustes">
+    <div class="peitos" id="peitos"></div>
+    <div class="modo" data-modos></div>
+    <label>Valor da inscrição <output id="o1"></output><input type="range" id="r1" min="0" max="200" value="49"></label>
+    <label>Participantes que pagam <output id="o2"></output><input type="range" id="r2" min="0" max="100" step="5"></label>
+    <label>Patrocínios <output id="o3"></output><input type="range" id="r3" min="0" max="100000" step="1000" value="0"></label>
+   </div>
+   <div class="resultado" aria-live="polite">
+    <p id="rotulo"></p><p class="grande" id="inv"></p><p id="porp"></p>
+    <div class="barra" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
+    <ul class="chave"><li><i class="c1"></i>Inscrições<b id="k1"></b></li><li><i class="c2"></i>Patrocínios<b id="k2"></b></li><li><i class="c3"></i>Empresa<b id="k3"></b></li></ul>
+    <p class="nota" id="equi"></p>
+   </div>
   </div>
-  <div class="resultado" aria-live="polite">
-   <p id="rotulo"></p><div class="grande" id="inv"></div><p id="porp" class="nota"></p>
-   <div class="barra" aria-hidden="true"><i class="c1" id="b1"></i><i class="c2" id="b2"></i><i class="c3" id="b3"></i></div>
-   <ul class="chave"><li><i class="c1"></i>Inscrições<span id="k1"></span></li><li><i class="c2"></i>Patrocínios<span id="k2"></span></li><li><i class="c3"></i>Empresa<span id="k3"></span></li></ul>
-   <p class="nota" id="equi" style="margin-top:16px"></p>
-  </div>
  </div>
- <h3>Investimento da empresa em cada faixa de inscrição</h3>
- <p class="nota" id="notaCen"></p>
- <div class="rolagem"><table id="cen"></table></div>
- <p class="nota" style="margin-top:16px">Referência de mercado: em 2026, provas abertas de 5 e 10 km em Curitiba foram anunciadas com preços iniciais entre R$ 119 e R$ 149,90. A taxa da plataforma de inscrição costuma ser paga pelo corredor e não está na conta. Impostos sobre a receita também não estão.</p>
-</div></section>
+</section>
 
-<section id="circuito"><div class="w">
- <h2>Circuito: cada empresa recebe uma etapa</h2>
- <p class="intro">Exemplo com quatro empresas ao longo de 2027. O número de etapas acompanha o número de empresas que entrarem.</p>
- <ol class="etapas">
-  <li><b>Etapa 1, maio</b>Empresa A recebe</li><li><b>Etapa 2, julho</b>Empresa B recebe</li><li><b>Etapa 3, setembro</b>Empresa C recebe</li><li><b>Etapa 4, novembro</b>Empresa D recebe a final, com premiação do ano</li>
- </ol>
- <div class="rolagem"><table id="circ"></table></div>
- <p class="nota" id="notaCirc" style="margin:16px 0 40px"></p>
- <div class="ganhos" style="margin-top:0">
-  <p><b>O que é compartilhado:</b> direção técnica, site, identidade visual, placas e compra de camisetas e medalhas em volume.</p>
-  <p><b>O que é de cada anfitriã:</b> local, data, convidados, ativações e a marca em destaque na arena e no kit.</p>
-  <p><b>Ranking:</b> pontos por colocação e também por participação, para valorizar quem leva mais gente.</p>
-  <p><b>Regra simples:</b> as empresas assinam um acordo com calendário, cotas de vagas e divisão dos custos comuns.</p>
+<section class="tela pista" aria-label="Faixas de inscrição">
+ <div class="palco">
+  <h2>Quanto a empresa investe em cada faixa de inscrição</h2>
+  <table class="limpa" id="cen"></table>
+  <p class="nota"><span id="notaCen"></span> Referência: em 2026, provas abertas em Curitiba anunciaram preços iniciais entre R$ 119 e R$ 149,90. Taxa da plataforma e impostos não estão na conta.</p>
  </div>
-</div></section>
+</section>
 
-<section id="prazos" class="cinza"><div class="w">
- <h2>Da aprovação à largada em quatro meses</h2>
- <p class="intro">Prazo sugerido. Em via pública, as autorizações são o que mais influencia a data.</p>
- <ol class="passos">
-  <li><b>120 dias antes</b><span>Definir formato, data, local e número de participantes. Consultar prefeitura, trânsito e federação de atletismo.</span></li>
-  <li><b>90 dias antes</b><span>Contratar cronometragem, estrutura e ambulâncias. Dar entrada nas licenças. Abrir inscrições e grupos de treino.</span></li>
-  <li><b>45 dias antes</b><span>Fechar a grade de camisetas e encomendar medalhas. Fechar o plano médico e o seguro.</span></li>
-  <li><b>15 dias antes</b><span>Confirmar todas as autorizações, treinar a equipe e avisar moradores do percurso.</span></li>
-  <li><b>Semana da prova</b><span>Entregar kits, montar a arena na véspera e fazer vistoria do percurso.</span></li>
-  <li><b>Até 15 dias depois</b><span>Enviar fotos, resultados, pesquisa de satisfação e prestação de contas.</span></li>
- </ol>
-</div></section>
+<section class="tela escura circ" aria-label="Circuito">
+ <div class="palco">
+  <h2>No circuito, cada empresa recebe uma etapa</h2>
+  <svg class="oval" viewBox="0 0 900 400" role="img" aria-label="Pista de atletismo com quatro etapas marcadas">
+   <g transform="translate(450 235) scale(1 .5)" fill="none">
+    <rect x="-370" y="-230" width="740" height="460" rx="230" stroke="#0d6a8a" stroke-width="130"/>
+    <g stroke="#fff" stroke-width="2.5"><rect x="-435" y="-295" width="870" height="590" rx="295"/><rect x="-409" y="-269" width="818" height="538" rx="269"/><rect x="-383" y="-243" width="766" height="486" rx="243"/><rect x="-357" y="-217" width="714" height="434" rx="217"/><rect x="-331" y="-191" width="662" height="382" rx="191"/><rect x="-305" y="-165" width="610" height="330" rx="165"/></g>
+    <path id="volta" d="M-140 230 H140 A230 230 0 0 0 140 -230 H-140 A230 230 0 0 0 -140 230" stroke="#ff3f7d" stroke-width="13" pathLength="100"/>
+   </g>
+   <g class="pinos" id="pinos"></g>
+  </svg>
+  <ol class="etapas"><li><b>Maio</b>Empresa A</li><li><b>Julho</b>Empresa B</li><li><b>Setembro</b>Empresa C</li><li><b>Novembro</b>Empresa D e final</li></ol>
+  <dl class="regras"><div><dt>Dividido entre todas</dt><dd>Direção técnica, site, placas e compra de kits em volume.</dd></div><div><dt>Ranking do ano</dt><dd>Pontos por colocação e por participação de cada empresa.</dd></div></dl>
+ </div>
+</section>
 
-<section class="fim"><div class="w">
- <h2>Para começar, precisamos de três decisões</h2>
- <ol><li>Corrida da empresa ou circuito?</li><li>500, 700 ou 1000 participantes?</li><li>Inscrição gratuita, simbólica ou de mercado?</li></ol>
-</div></section>
+<section class="tela escura fundo" aria-label="Custos do circuito">
+ <img class="foto" data-src="img/noite.jpg" alt="Amigos correndo à noite na cidade" style="--pr:50% 50%"><div class="veu"></div>
+ <div class="palco">
+  <h2 id="tEco"></h2>
+  <table class="limpa" id="circ"></table>
+  <p class="nota" id="notaCirc"></p>
+ </div>
+</section>
+
+<section class="tela pista" aria-label="Prazos">
+ <div class="palco">
+  <h2>Quatro meses até a largada</h2>
+  <ol class="prazos">
+   <li><b>120 dias</b><span>Escolher formato, data, local e porte. Consultar prefeitura e federação.</span></li>
+   <li><b>90 dias</b><span>Contratar fornecedores, pedir licenças e abrir inscrições.</span></li>
+   <li><b>45 dias</b><span>Encomendar camisetas e medalhas. Fechar plano médico e seguro.</span></li>
+   <li><b>15 dias</b><span>Confirmar autorizações, treinar a equipe e avisar moradores.</span></li>
+   <li><b>Largada</b><span>Kits entregues, arena montada e percurso vistoriado.</span></li>
+  </ol>
+  <p class="nota">Prazo sugerido. Depois da prova, a empresa recebe fotos, resultados, pesquisa de satisfação e prestação de contas.</p>
+ </div>
+</section>
+
+<section class="tela clara fontes" aria-label="Premissas e fontes">
+ <div class="palco">
+  <h2>Premissas e fontes</h2>
+  <div class="col"><ul>
+   <li>Os custos são estimativas próprias, não cotações. Confirme com pelo menos três fornecedores.</li>
+   <li>A economia do circuito depende da negociação em volume.</li>
+   <li>Não incluem aluguel de espaço privado, transporte, shows e impostos sobre receitas.</li>
+  </ul><ul>
+   <li><a href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity">OMS: atividade física no mundo</a></li>
+   <li><a href="https://bjsm.bmj.com/content/54/15/898">Pedisic e outros: corrida e mortalidade</a></li>
+   <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7934174/">Atividade física e faltas em uma metalúrgica</a></li>
+   <li><a href="https://www.portaldotransito.com.br/noticias/mobilidade-e-tecnologia/eventos/veja-como-funcionam-as-normas-para-realizacao-de-corridas-de-rua/">Portal do Trânsito: normas para corridas</a></li>
+   <li>Inscrições: <a href="https://www.curitiba.pr.gov.br/noticias/maratona-de-curitiba-esta-com-inscricoes-abertas-e-espera-publico-internacional/84225">Maratona de Curitiba</a> e <a href="https://www.bandab.com.br/esporte/corridas/corrida-pequeno-principe-abre-inscricoes-em-curitiba/amp/">Pequeno Príncipe</a></li>
+   <li>Fotos ilustrativas: <a href="https://unsplash.com/license">Unsplash</a>, uso livre</li>
+  </ul></div>
+ </div>
+</section>
+
+<section class="tela escura capa fim" aria-label="Próximo passo">
+ <img class="foto" data-src="img/chegada.jpg" alt="Corredores e suas sombras vistos de cima em uma pista" style="--pr:76% 50%"><div class="veu"></div>
+ <div class="palco">
+  <h2>Três decisões e a sua corrida sai do papel</h2>
+  <ul class="decisoes"><li>Corrida da empresa ou circuito?</li><li>500, 700 ou 1000 participantes?</li><li>Inscrição gratuita, simbólica ou de mercado?</li></ul>
+  <p class="acoes"><a class="botao" data-pdf download>Baixar PDF</a><a class="botao vazado" href="Orcamento-Projeto-Corridas.xlsx" download>Baixar planilha</a></p>
+ </div>
+</section>
 </main>
 
-<footer><div class="w">
- <h3>Premissas e fontes</h3>
- <ul>
-  <li>Os custos são estimativas próprias para planejamento. Não são cotações e devem ser confirmados com pelo menos três fornecedores.</li>
-  <li>A economia do circuito também é uma estimativa e depende da negociação em volume.</li>
-  <li>Não estão incluídos aluguel de espaço privado, transporte de colaboradores, shows e impostos sobre receitas.</li>
-  <li>As exigências de ambulância, licenças e seguro variam por cidade e devem ser confirmadas com os órgãos locais.</li>
-  <li><a href="https://www.who.int/news/item/26-06-2024-nearly-1.8-billion-adults-at-risk-of-disease-from-not-doing-enough-physical-activity">OMS, atividade física no mundo</a></li>
-  <li><a href="https://bjsm.bmj.com/content/54/15/898">Pedisic e outros, corrida e mortalidade</a></li>
-  <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7934174/">Atividade física e faltas em uma metalúrgica</a></li>
-  <li><a href="https://www.portaldotransito.com.br/noticias/mobilidade-e-tecnologia/eventos/veja-como-funcionam-as-normas-para-realizacao-de-corridas-de-rua/">Portal do Trânsito, normas para corridas de rua</a></li>
-  <li>Preços de inscrição em Curitiba: <a href="https://www.curitiba.pr.gov.br/noticias/maratona-de-curitiba-esta-com-inscricoes-abertas-e-espera-publico-internacional/84225">Maratona de Curitiba</a> e <a href="https://www.bandab.com.br/esporte/corridas/corrida-pequeno-principe-abre-inscricoes-em-curitiba/amp/">Corrida Pequeno Príncipe</a></li>
- </ul>
-</div></footer>
-
+<nav class="comando" aria-label="Navegação da apresentação">
+ <div class="pontos" id="pontos"></div>
+ <button type="button" id="tcheia" class="txt">Tela cheia</button>
+ <div class="setas"><button type="button" id="ant" aria-label="Tela anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="conta" aria-live="polite"></span><button type="button" id="prox" aria-label="Próxima tela"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <a class="txt" data-pdf download>Baixar PDF</a>
+</nav>
 <script src="dados.js"></script>
-<script>
-const $=s=>document.querySelector(s), D=DADOS, P=D.portes;
-const rs=(v,c=0)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:c,maximumFractionDigits:c});
-const pc=v=>Math.round(v*100)+'%';
-const est={i:0,modo:'ind'};
-const valor=(it,i,m)=>it.v[i]*(it.tipo==='pessoa'?P[i]:1)*(m==='circ'?1-it.circ:1);
-function conta(i,m){
-  const grupos=D.grupos.map(g=>g.itens.reduce((s,it)=>s+valor(it,i,m),0));
-  const comum=m==='circ'?D.circuito.custoComum/D.circuito.etapas:0;
-  const sub=grupos.reduce((a,b)=>a+b,0)+comum, reserva=sub*D.reserva, gestao=(sub+reserva)*D.gestao;
-  return {grupos,comum,sub,reserva,gestao,total:sub+reserva+gestao};
-}
-document.querySelectorAll('[data-portes]').forEach(b=>{b.innerHTML=P.map((p,i)=>`<button type="button" class="peito" data-i="${i}"><b>${p}</b><span>pessoas</span></button>`).join('')});
-
-function orcamento(){
-  const m=est.modo, c=P.map((_,i)=>conta(i,m));
-  const cel=(f,t='td')=>P.map((_,i)=>`<${t} class="n porte ${i===est.i?'sel':''}">${f(i)}</${t}>`).join('');
-  let h=`<thead><tr><th>Item</th>${cel(i=>P[i]+' pessoas','th')}</tr></thead><tbody>`;
-  D.grupos.forEach((g,k)=>{
-    h+=`<tr class="grupo"><th>${g.nome}</th>${cel(i=>rs(c[i].grupos[k]))}</tr>`;
-    g.itens.forEach(it=>h+=`<tr><td>${it.nome}</td>${cel(i=>rs(valor(it,i,m))+(it.tipo==='pessoa'?`<small>${rs(valor(it,i,m)/P[i],2)} por pessoa</small>`:''))}</tr>`);
-  });
-  h+=`<tr class="grupo"><th>Fechamento</th>${cel(()=>'')}</tr>`;
-  if(m==='circ')h+=`<tr><td>Parte nos custos comuns do circuito</td>${cel(i=>rs(c[i].comum))}</tr>`;
-  h+=`<tr><td>Reserva para imprevistos (${pc(D.reserva)})</td>${cel(i=>rs(c[i].reserva))}</tr><tr><td>Gestão do projeto (${pc(D.gestao)})</td>${cel(i=>rs(c[i].gestao))}</tr>`;
-  h+=`<tr class="total"><th>Total</th>${cel(i=>rs(c[i].total))}</tr><tr><td>Custo por participante</td>${cel(i=>rs(c[i].total/P[i]))}</tr></tbody>`;
-  $('#orc').innerHTML=h;
-}
-function simulador(){
-  const t=conta(est.i,est.modo).total, n=P[est.i], preco=+$('#r1').value, pag=$('#r2').value/100, pat=+$('#r3').value;
-  const ins=n*pag*preco, emp=t-ins-pat, base=Math.max(t,ins+pat);
-  $('#o1').textContent=preco?rs(preco):'Gratuita'; $('#o2').textContent=pc(pag); $('#o3').textContent=rs(pat);
-  $('#rotulo').textContent=emp>=0?'A empresa investe':'A prova se paga e sobram';
-  $('#inv').textContent=rs(Math.abs(emp));
-  $('#porp').textContent=`Custo total de ${rs(t)} para ${n} pessoas, ${est.modo==='circ'?'em uma etapa do circuito':'em corrida da empresa'}.`;
-  $('#b1').style.width=ins/base*100+'%';$('#b2').style.width=pat/base*100+'%';$('#b3').style.width=Math.max(emp,0)/base*100+'%';
-  $('#k1').textContent=rs(ins);$('#k2').textContent=rs(pat);$('#k3').textContent=rs(Math.max(emp,0));
-  $('#equi').textContent=pag?`Para a prova se pagar sem investimento da empresa, a inscrição precisaria custar ${rs(Math.ceil(Math.max(t-pat,0)/(n*pag)))}.`:'Sem pagantes, todo o custo fica com a empresa e os patrocinadores.';
-}
-function cenarios(){
-  const nomes={0:'Gratuita',49:'Simbólica',89:'Intermediária',129:'De mercado'};
-  $('#notaCen').textContent=`${est.modo==='circ'?'Etapa do circuito':'Corrida da empresa'}, com ${pc(D.pagantes)} dos participantes pagando e sem patrocínio.`;
-  $('#cen').innerHTML=`<thead><tr><th>Inscrição</th>${P.map(p=>`<th class="n">${p} pessoas</th>`).join('')}</tr></thead><tbody>`+
-   D.inscricoes.map(v=>`<tr><th>${nomes[v]||'Inscrição'}${v?', '+rs(v):''}</th>${P.map((p,i)=>`<td class="n">${rs(conta(i,est.modo).total-p*D.pagantes*v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
-}
-function circuito(){
-  const N=D.circuito.etapas, a=P.map((_,i)=>conta(i,'ind').total), b=P.map((_,i)=>conta(i,'circ').total);
-  const l=(t,f,h)=>`<tr><${h?'th':'td'}>${t}</${h?'th':'td'}>${P.map((_,i)=>`<${h?'th':'td'} class="n">${f(i)}</${h?'th':'td'}>`).join('')}</tr>`;
-  $('#circ').innerHTML=`<thead>${l('Participantes por etapa',i=>P[i],1)}</thead><tbody>`+l('Corrida feita por uma empresa sozinha',i=>rs(a[i]))+l('Investimento por empresa no circuito',i=>rs(b[i]),1)+l('Economia por empresa',i=>`${rs(a[i]-b[i])} (${pc((a[i]-b[i])/a[i])})`)+l(`Custo do circuito completo, ${N} etapas`,i=>rs(b[i]*N))+'</tbody>';
-  $('#notaCirc').textContent=`Valores antes das inscrições. Já incluem ${rs(D.circuito.custoComum)} de custos comuns (ranking, identidade do circuito e premiação final), divididos entre as ${N} empresas.`;
-}
-function tudo(){
-  document.querySelectorAll('.peito').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===est.i));
-  document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===est.modo));
-  orcamento();simulador();cenarios();
-}
-document.addEventListener('click',e=>{
-  const p=e.target.closest('.peito'),m=e.target.closest('[data-modo]');
-  if(p)est.i=+p.dataset.i; if(m)est.modo=m.dataset.modo; if(p||m)tudo();
-});
-$('#r2').value=D.pagantes*100;
-['#r1','#r2','#r3'].forEach(r=>$(r).addEventListener('input',simulador));
-circuito();tudo();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
