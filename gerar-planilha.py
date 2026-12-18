@@ -9,7 +9,7 @@ txt = (AQUI / "dados.js").read_text(encoding="utf-8").split("const DADOS =", 1)[
 D = json.loads(txt.strip().rstrip(";"))
 P, COL = D["portes"], "CDE"
 
-ESCURO, AMARELO, CLARO = (PatternFill("solid", fgColor=c) for c in ("0F6788", "FFD21F", "EEF3F5"))
+ESCURO, AMARELO, CLARO = (PatternFill("solid", fgColor=c) for c in ("0C3349", "FFD21F", "EEF3F5"))
 ENTRADA = Font(name="Arial", size=10, color="0000FF")
 NORMAL, NEGRITO = Font(name="Arial", size=10), Font(name="Arial", size=10, bold=True)
 TOPO = Font(name="Arial", size=10, bold=True, color="FFFFFF")

@@ -1,5 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const D=DADOS, P=D.portes, raiz=document.documentElement, telas=$$('.tela');
+// Cabeçalho igual em todas as telas de conteúdo
+telas.forEach((t,i)=>{if(t.dataset.secao)t.querySelector('.palco').insertAdjacentHTML('afterbegin',`<p class="topo"><b>${t.dataset.secao}</b><span>Projeto Corridas</span><i>${i+1}</i></p>`)});
 const rs=(v,c=0)=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:c,maximumFractionDigits:c});
 const rsT=v=>`<span class="rs">R$ </span>${Math.round(v).toLocaleString('pt-BR')}`; // no celular o "R$" some da tabela
 const pc=v=>Math.round(v*100)+'%';
@@ -19,7 +21,10 @@ const linha=(nome,f,cls='',t='td')=>`<tr class="${cls}"><${t}>${nome}</${t}>${P.
 const porPessoa=(it,m)=>{const a=rs(valor(it,0,m)/P[0],2), b=rs(valor(it,2,m)/P[2],2);return a===b?a:`${a} a ${b}`};
 function orcamento(){
   const m=est.modo, c=P.map((_,i)=>conta(i,m)), max=Math.max(...P.map((_,i)=>conta(i,'ind').total));
-  $('#raias').innerHTML=P.map((p,i)=>`<div class="raia"><b>${p}<small>participantes</small></b><div class="rastro"><i style="width:${c[i].total/max*68}%"></i><strong>${rs(c[i].total)}<small>${rs(c[i].total/p)} por pessoa</small></strong></div></div>`).join('');
+  $('#raias').innerHTML=P.map((p,i)=>`<div class="raia"><b>${p}<small>participantes</small></b><div class="rastro"><i style="width:${c[i].total/max*66}%"></i><strong>${rs(c[i].total)}<small>${rs(c[i].total/p)} por pessoa</small></strong></div></div>`).join('');
+  $('#porPessoa').innerHTML=P.map((p,i)=>`<div><dt>${p} pessoas</dt><dd>${rs(c[i].total/p)}</dd></div>`).join('');
+  const ast=P.map((_,i)=>D.grupos.flatMap(g=>g.itens).filter(x=>x.ast).reduce((s,x)=>s+valor(x,i,m),0));
+  $('#notaEst').textContent=`Os itens com asterisco somam de ${rs(ast[0])} a ${rs(ast[ast.length-1])}. Se a empresa já tiver infraestrutura adequada, esse valor sai da conta. Gerador de energia é orçado à parte, caso necessário.`;
   $$('[data-grupos]').forEach(t=>{
     let h=`<thead>${linha('Valores em reais',i=>P[i],'','th')}</thead><tbody>`;
     t.dataset.grupos.split(',').forEach(k=>{
@@ -51,7 +56,7 @@ function circuito(){
   const N=D.circuito.etapas, a=P.map((_,i)=>conta(i,'ind').total), b=P.map((_,i)=>conta(i,'circ').total), e=a.map((x,i)=>(x-b[i])/x);
   const lo=pc(Math.min(...e)), hi=pc(Math.max(...e));
   $('#tEco').textContent=`Dividindo custos, cada empresa economiza ${lo===hi?lo:`de ${lo} a ${hi}`}`;
-  $('#circ').innerHTML=`<thead>${linha('Participantes',i=>P[i],'','th')}</thead><tbody>`+linha('Empresa sozinha',i=>rsT(a[i]))+linha('No circuito',i=>rsT(b[i]),'forte')+linha('Economia',i=>rsT(a[i]-b[i]))+linha(`As ${N} etapas`,i=>rsT(b[i]*N))+'</tbody>';
+  $('#circ').innerHTML=`<thead>${linha('Participantes',i=>P[i],'','th')}</thead><tbody>`+linha('Empresa sozinha',i=>rsT(a[i]))+linha('No circuito',i=>rsT(b[i]),'destaca')+linha('Economia',i=>rsT(a[i]-b[i]))+linha(`As ${N} etapas`,i=>rsT(b[i]*N))+'</tbody>';
   const C=D.circuito, itens=D.grupos.flatMap(g=>g.itens).filter(x=>x.circ).sort((x,y)=>y.circ-x.circ), top=itens.slice(0,3), resto=itens.slice(3);
   $('#comum').textContent=`Ranking, identidade do circuito e premiação final: ${rs(C.custoComum)} no ano, ${rs(C.custoComum/N)} por empresa.`;
   $('#menos').innerHTML=top.map(x=>`<li>${x.nome}<b>${pc(x.circ)}</b></li>`).join('')+`<li>Camisetas, medalhas, chip e estrutura<b>${pc(Math.min(...resto.map(x=>x.circ)))} a ${pc(resto[0].circ)}</b></li>`;
@@ -156,5 +161,5 @@ addEventListener('afterprint',encaixa);
 addEventListener('hashchange',()=>vai((parseInt(location.hash.slice(1))||1)-1));
 
 est.tela=(parseInt(location.hash.slice(1))||1)-1;
-$('#notaEst').textContent=D.notaEstrutura;
+$('#resInv').innerHTML=P.map((p,i)=>`<div><dt>${p} pessoas</dt><dd>${rs(conta(i,'ind').total)}</dd></div>`).join('');
 circuito();tudo();encaixa();
